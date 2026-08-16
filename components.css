@@ -1,0 +1,677 @@
+/* ============================================
+   鸢影重重 — UI 组件样式
+   ============================================ */
+
+/* --- 通用按钮 --- */
+.menu-btn {
+  display: inline-block;
+  padding: 10px 32px;
+  min-width: 180px;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  color: var(--gold);
+  background: linear-gradient(180deg, rgba(201,169,110,0.1) 0%, rgba(201,169,110,0.05) 100%);
+  border: 1px solid rgba(201,169,110,0.4);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all var(--transition-fast) ease;
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.15em;
+}
+
+.menu-btn:hover {
+  color: var(--gold-light);
+  border-color: var(--gold);
+  background: linear-gradient(180deg, rgba(201,169,110,0.2) 0%, rgba(201,169,110,0.1) 100%);
+  box-shadow: var(--shadow-gold);
+  transform: translateY(-1px);
+}
+
+.menu-btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.menu-btn.small {
+  padding: 6px 16px;
+  min-width: auto;
+  font-size: 13px;
+}
+
+/* --- 剧情画面 --- */
+#screen-story {
+  background: var(--ink-black);
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.story-background {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  background: #0d0b08;
+  overflow: hidden;
+}
+
+/* 场景SVG全幅覆盖 */
+.story-background svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 场景切换淡入 */
+.story-background svg {
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* --- 角色立绘层 --- */
+.character-layer {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: calc(100% - var(--dialogue-height));
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.character-sprite {
+  position: absolute;
+  bottom: 0;
+  width: 38%;
+  max-width: 340px;
+  height: 92%;
+  background-size: contain;
+  background-position: bottom center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.character-sprite.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.character-sprite.left {
+  left: 2%;
+}
+
+.character-sprite.center {
+  left: 50%;
+  transform: translateX(-50%) translateY(30px);
+}
+
+.character-sprite.center.visible {
+  transform: translateX(-50%) translateY(0);
+}
+
+.character-sprite.right {
+  right: 2%;
+}
+
+/* 立绘入场动画 */
+.character-sprite.visible .portrait-card {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* 肖像卡悬停微动 */
+.portrait-body {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.character-sprite.visible .portrait-body:hover {
+  transform: scale(1.03);
+}
+
+/* 角色图片加载动画 */
+.portrait-img {
+  transition: opacity 0.5s ease;
+  opacity: 0;
+}
+
+.portrait-img.loaded {
+  opacity: 1;
+}
+
+/* 图片加载成功后隐藏后备肖像 */
+.portrait-img.loaded ~ .portrait-fallback {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* 图片加载失败时后备肖像保持可见 */
+.portrait-img[style*="display:none"] ~ .portrait-fallback,
+img.portrait-img:not(.loaded) ~ .portrait-fallback {
+  opacity: 1;
+}
+
+/* --- 对话区 --- */
+.dialogue-area {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  min-height: var(--dialogue-height);
+  background: linear-gradient(180deg,
+    rgba(20,18,14,0.85) 0%,
+    rgba(20,18,14,0.95) 20%,
+    rgba(15,13,10,0.98) 100%
+  );
+  border-top: 1px solid rgba(201,169,110,0.3);
+  padding: 16px 40px 20px;
+  backdrop-filter: blur(8px);
+}
+
+/* --- 好感度栏 --- */
+.affection-bar {
+  position: absolute;
+  top: -28px;
+  right: 20px;
+  z-index: 11;
+}
+
+.affection-toggle {
+  width: 36px;
+  height: 36px;
+  background: rgba(44,44,44,0.9);
+  border: 1px solid rgba(201,169,110,0.4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all var(--transition-fast);
+}
+
+.affection-toggle:hover {
+  border-color: var(--gold);
+  box-shadow: var(--shadow-gold);
+}
+
+.affection-panel {
+  position: absolute;
+  top: 42px;
+  right: 0;
+  width: 200px;
+  background: rgba(26,26,26,0.97);
+  border: 1px solid rgba(201,169,110,0.4);
+  border-radius: var(--border-radius-lg);
+  padding: 12px;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: var(--shadow-medium);
+}
+
+.affection-panel.open {
+  display: flex;
+}
+
+.affection-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-family: var(--font-ui);
+}
+
+.affection-item .char-icon {
+  font-size: 20px;
+  width: 28px;
+  text-align: center;
+}
+
+.affection-item .char-name {
+  width: 50px;
+  color: var(--gold-light);
+  font-size: 12px;
+}
+
+.affection-item .affection-meter {
+  flex: 1;
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.affection-item .affection-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cinnabar), var(--affection-color));
+  border-radius: 2px;
+  transition: width var(--transition-normal);
+}
+
+.affection-item .affection-value {
+  width: 28px;
+  font-size: 11px;
+  color: var(--text-light);
+  text-align: right;
+}
+
+/* --- 说话人标签 --- */
+.speaker-tag {
+  position: absolute;
+  top: -14px;
+  left: 40px;
+  padding: 3px 18px;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  color: var(--gold);
+  background: rgba(26,26,26,0.95);
+  border: 1px solid rgba(201,169,110,0.5);
+  border-radius: var(--border-radius);
+  letter-spacing: 0.1em;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: all var(--transition-fast);
+}
+
+.speaker-tag.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- 对话框 --- */
+.dialogue-box {
+  position: relative;
+  cursor: pointer;
+  min-height: 80px;
+}
+
+.dialogue-text {
+  font-family: var(--font-body);
+  font-size: clamp(15px, 2.5vw, 18px);
+  color: #e8dfd0;
+  line-height: 1.9;
+  letter-spacing: 0.05em;
+  padding-right: 30px;
+}
+
+.dialogue-indicator {
+  position: absolute;
+  bottom: -8px;
+  right: 10px;
+  font-size: 14px;
+  color: var(--gold);
+  animation: bounceDown 1s ease-in-out infinite;
+  opacity: 0.7;
+}
+
+/* --- 选项区 --- */
+.choices-area {
+  position: absolute;
+  bottom: calc(var(--dialogue-height) + 20px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 90%;
+  max-width: 500px;
+}
+
+.choice-btn {
+  padding: 12px 24px;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  color: var(--gold-light);
+  background: linear-gradient(180deg, rgba(44,44,44,0.9) 0%, rgba(26,26,26,0.95) 100%);
+  border: 1px solid rgba(201,169,110,0.3);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  text-align: left;
+  transition: all var(--transition-fast);
+  letter-spacing: 0.05em;
+}
+
+.choice-btn:hover {
+  border-color: var(--gold);
+  background: linear-gradient(180deg, rgba(201,169,110,0.15) 0%, rgba(201,169,110,0.08) 100%);
+  box-shadow: var(--shadow-gold);
+  transform: translateX(4px);
+  color: #fff;
+}
+
+.choice-btn.locked {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* --- 小游戏容器 --- */
+#screen-minigame {
+  background: rgba(10,10,10,0.95);
+}
+
+.minigame-container {
+  width: 90%;
+  max-width: 600px;
+  background: linear-gradient(180deg, rgba(30,28,24,0.98) 0%, rgba(20,18,14,0.98) 100%);
+  border: 1px solid rgba(201,169,110,0.4);
+  border-radius: var(--border-radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-medium);
+}
+
+.minigame-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(201,169,110,0.2);
+}
+
+.minigame-title {
+  font-family: var(--font-ui);
+  font-size: 18px;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+
+.minigame-timer {
+  font-family: var(--font-ui);
+  font-size: 22px;
+  color: var(--cinnabar-light);
+  font-weight: bold;
+}
+
+.minigame-body {
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.minigame-result {
+  text-align: center;
+  padding: 16px 0;
+  display: none;
+}
+
+.minigame-result.show {
+  display: block;
+}
+
+.minigame-result .result-icon {
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+.minigame-result .result-text {
+  font-family: var(--font-ui);
+  font-size: 18px;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.minigame-result .result-score {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+/* --- 鉴赏界面 --- */
+#screen-gallery {
+  background: linear-gradient(180deg, rgba(15,13,10,0.98) 0%, rgba(20,18,14,0.98) 100%);
+  padding: 40px 20px;
+  overflow-y: auto;
+}
+
+.gallery-container {
+  width: 100%;
+  max-width: 800px;
+  text-align: center;
+}
+
+.gallery-title {
+  font-family: var(--font-title);
+  font-size: 28px;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  margin-bottom: 24px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.gallery-item {
+  aspect-ratio: 3/4;
+  background: rgba(44,44,44,0.5);
+  border: 1px solid rgba(201,169,110,0.3);
+  border-radius: var(--border-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  overflow: hidden;
+  position: relative;
+}
+
+.gallery-item:hover {
+  border-color: var(--gold);
+  box-shadow: var(--shadow-gold);
+  transform: translateY(-2px);
+}
+
+.gallery-item.locked {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.gallery-item.locked:hover {
+  border-color: rgba(201,169,110,0.3);
+  box-shadow: none;
+  transform: none;
+}
+
+.gallery-item .cg-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-item .cg-placeholder {
+  font-size: 40px;
+  opacity: 0.6;
+}
+
+.gallery-item .cg-lock {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 30px;
+  opacity: 0.4;
+}
+
+.gallery-back {
+  margin-top: 16px;
+}
+
+/* --- CG查看器 --- */
+#screen-cg-viewer {
+  background: rgba(0,0,0,0.95);
+  z-index: 150;
+}
+
+.cg-viewer-content {
+  text-align: center;
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+.cg-viewer-image {
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 3/4;
+  margin: 0 auto 16px;
+  background: rgba(44,44,44,0.5);
+  border: 1px solid rgba(201,169,110,0.4);
+  border-radius: var(--border-radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 100px;
+}
+
+.cg-viewer-caption {
+  font-family: var(--font-ui);
+  font-size: 16px;
+  color: var(--gold-light);
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+}
+
+/* --- 存档界面 --- */
+.save-menu-container {
+  width: 90%;
+  max-width: 500px;
+  text-align: center;
+}
+
+.save-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.save-slot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  background: rgba(44,44,44,0.6);
+  border: 1px solid rgba(201,169,110,0.3);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.save-slot:hover {
+  border-color: var(--gold);
+  background: rgba(201,169,110,0.1);
+}
+
+.save-slot.empty {
+  opacity: 0.5;
+  font-style: italic;
+}
+
+.save-slot .slot-info {
+  text-align: left;
+  font-family: var(--font-ui);
+}
+
+.save-slot .slot-chapter {
+  font-size: 14px;
+  color: var(--gold-light);
+}
+
+.save-slot .slot-time {
+  font-size: 11px;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+.save-slot .slot-action {
+  font-size: 12px;
+  color: var(--gold-dark);
+}
+
+.save-menu-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* --- 转场覆盖层 --- */
+.transition-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--ink-black);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 200;
+  transition: opacity var(--transition-slow) ease;
+}
+
+.transition-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* --- 设置面板（存档按钮等）--- */
+.story-controls {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  z-index: 30;
+  display: flex;
+  gap: 8px;
+}
+
+.story-controls .ctrl-btn {
+  width: 36px;
+  height: 36px;
+  background: rgba(44,44,44,0.7);
+  border: 1px solid rgba(201,169,110,0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--gold);
+  transition: all var(--transition-fast);
+}
+
+.story-controls .ctrl-btn:hover {
+  border-color: var(--gold);
+  background: rgba(201,169,110,0.2);
+}
+
+/* --- 响应式 --- */
+@media (max-width: 768px) {
+  .dialogue-area {
+    padding: 12px 20px 16px;
+  }
+
+  .speaker-tag {
+    left: 20px;
+  }
+
+  .choices-area {
+    width: 95%;
+    bottom: calc(var(--dialogue-height) + 10px);
+  }
+
+  .choice-btn {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  .minigame-container {
+    width: 95%;
+    padding: 16px;
+  }
+}

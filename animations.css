@@ -1,0 +1,276 @@
+/* ============================================
+   鸢影重重 — 动画与特效
+   ============================================ */
+
+/* --- 关键帧动画 --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes charFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes bounceDown {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 0.3;
+  }
+}
+
+@keyframes inkSpread {
+  0% {
+    clip-path: circle(0% at 50% 50%);
+    opacity: 0;
+  }
+  100% {
+    clip-path: circle(100% at 50% 50%);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(201,169,110,0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(201,169,110,0.6);
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(-10%) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes textReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- 转场动画类 --- */
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.fade-in-down {
+  animation: fadeInDown 0.5s ease-out forwards;
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.5s ease-out forwards;
+}
+
+.slide-in-right {
+  animation: slideInRight 0.5s ease-out forwards;
+}
+
+.ink-reveal {
+  animation: inkSpread 0.8s ease-out forwards;
+}
+
+/* --- 文本逐字显示 --- */
+.dialogue-text.typing .char {
+  display: inline-block;
+  opacity: 0;
+  animation: textReveal 0.05s ease-out forwards;
+}
+
+/* --- 选项按钮入场 --- */
+.choice-btn {
+  animation: fadeInUp 0.4s ease-out backwards;
+}
+
+.choice-btn:nth-child(1) { animation-delay: 0.1s; }
+.choice-btn:nth-child(2) { animation-delay: 0.2s; }
+.choice-btn:nth-child(3) { animation-delay: 0.3s; }
+.choice-btn:nth-child(4) { animation-delay: 0.4s; }
+
+/* --- 角色立绘入场 --- */
+.character-sprite.entering {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.character-sprite.entering-left {
+  animation: slideInLeft 0.6s ease-out forwards;
+}
+
+.character-sprite.entering-right {
+  animation: slideInRight 0.6s ease-out forwards;
+}
+
+/* --- 金色闪光效果（用于重要物品/提示）--- */
+.shimmer-text {
+  background: linear-gradient(90deg,
+    var(--gold-dark) 0%,
+    var(--gold-light) 25%,
+    #fff 50%,
+    var(--gold-light) 75%,
+    var(--gold-dark) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* --- 好感度变化动画 --- */
+.affection-change {
+  position: absolute;
+  font-size: 14px;
+  font-weight: bold;
+  pointer-events: none;
+  animation: fadeInUp 1.5s ease-out forwards;
+  z-index: 25;
+}
+
+.affection-change.positive {
+  color: #ff8fa3;
+}
+
+.affection-change.negative {
+  color: var(--text-light);
+}
+
+/* --- 花瓣特效(用于标题画面或特殊场景) --- */
+.petal {
+  position: fixed;
+  pointer-events: none;
+  z-index: 50;
+  font-size: 16px;
+  animation: petalFall linear forwards;
+}
+
+/* --- 场景切换暗转 --- */
+.story-background.dim {
+  filter: brightness(0.4);
+  transition: filter 0.6s ease;
+}
+
+.story-background.bright {
+  filter: brightness(1);
+  transition: filter 0.6s ease;
+}
+
+/* --- 弹窗动画 --- */
+#screen-save-menu.active {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* --- Toast动画 --- */
+.toast.show {
+  animation: fadeInDown 0.3s ease-out;
+}
+
+/* --- CG缩略图hover效果 --- */
+.gallery-item.unlocked::after {
+  content: '🔍';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 24px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.gallery-item.unlocked:hover::after {
+  opacity: 1;
+}

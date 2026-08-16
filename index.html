@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>鸢影重重 — 代号鸢同人互动叙事</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+<!-- ====== 标题画面 ====== -->
+<div id="screen-title" class="screen active">
+  <div class="title-bg"></div>
+  <div class="title-content">
+    <div class="title-decoration top-dec">◆ ◇ ◆</div>
+    <h1 class="game-title">
+      <span class="title-char">鸢</span>
+      <span class="title-char">影</span>
+      <span class="title-char">重</span>
+      <span class="title-char">重</span>
+    </h1>
+    <p class="subtitle">代号鸢 · 同人互动叙事</p>
+    <div class="title-decoration bottom-dec">—— ◆ ——</div>
+    <nav class="title-menu" id="title-menu">
+      <button class="menu-btn" data-action="new-game">🌸 新启征程</button>
+      <button class="menu-btn" data-action="continue" id="btn-continue">📜 再续前缘</button>
+      <button class="menu-btn" data-action="gallery">🖼️ 风华鉴赏</button>
+    </nav>
+    <p class="title-footer">以鸢为引 · 寄情于墨</p>
+  </div>
+</div>
+
+<!-- ====== 对话/剧情画面 ====== -->
+<div id="screen-story" class="screen">
+  <!-- 背景层 -->
+  <div class="story-background" id="story-bg"></div>
+
+  <!-- 角色立绘层 -->
+  <div class="character-layer" id="character-layer">
+    <div class="character-sprite left" id="sprite-left"></div>
+    <div class="character-sprite center" id="sprite-center"></div>
+    <div class="character-sprite right" id="sprite-right"></div>
+  </div>
+
+  <!-- 对话区 -->
+  <div class="dialogue-area" id="dialogue-area">
+    <!-- 好感度快捷栏 -->
+    <div class="affection-bar" id="affection-bar">
+      <div class="affection-toggle" id="affection-toggle">💝</div>
+      <div class="affection-panel" id="affection-panel"></div>
+    </div>
+    <!-- 角色名签 -->
+    <div class="speaker-tag" id="speaker-tag"></div>
+    <!-- 对话文本区 -->
+    <div class="dialogue-box" id="dialogue-box">
+      <div class="dialogue-text" id="dialogue-text"></div>
+      <div class="dialogue-indicator" id="dialogue-indicator">▼</div>
+    </div>
+  </div>
+
+  <!-- 选项区 -->
+  <div class="choices-area" id="choices-area"></div>
+</div>
+
+<!-- ====== 小游戏容器 ====== -->
+<div id="screen-minigame" class="screen">
+  <div class="minigame-container" id="minigame-container">
+    <div class="minigame-header">
+      <span class="minigame-title" id="minigame-title"></span>
+      <span class="minigame-timer" id="minigame-timer"></span>
+    </div>
+    <div class="minigame-body" id="minigame-body"></div>
+    <div class="minigame-result" id="minigame-result"></div>
+  </div>
+</div>
+
+<!-- ====== CG鉴赏画面 ====== -->
+<div id="screen-gallery" class="screen">
+  <div class="gallery-container">
+    <h2 class="gallery-title">🖼️ 风华鉴赏</h2>
+    <div class="gallery-grid" id="gallery-grid"></div>
+    <button class="gallery-back menu-btn">↩ 返回主界面</button>
+  </div>
+</div>
+
+<!-- ====== CG全屏查看 ====== -->
+<div id="screen-cg-viewer" class="screen">
+  <div class="cg-viewer-content">
+    <div class="cg-viewer-image" id="cg-viewer-image"></div>
+    <p class="cg-viewer-caption" id="cg-viewer-caption"></p>
+    <button class="cg-viewer-close menu-btn">↩ 关闭</button>
+  </div>
+</div>
+
+<!-- ====== 存档界面 ====== -->
+<div id="screen-save-menu" class="screen overlay-screen">
+  <div class="save-menu-container">
+    <h2 class="gallery-title">📜 存档管理</h2>
+    <div class="save-slots" id="save-slots"></div>
+    <div class="save-menu-actions">
+      <button class="menu-btn" id="btn-save-close">↩ 返回</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== Toast 通知 ====== -->
+<div id="toast" class="toast"></div>
+
+<!-- ====== 全局覆盖层（转场用）===== -->
+<div id="transition-overlay" class="transition-overlay"></div>
+
+<!-- ====== 脚本加载 ====== -->
+<script src="js/engine/story-engine.js"></script>
+<script src="js/engine/ui-engine.js"></script>
+<script src="js/engine/save-engine.js"></script>
+<script src="js/engine/audio-engine.js"></script>
+<script src="js/data/characters.js"></script>
+<script src="js/data/story-ch1.js"></script>
+<script src="js/data/story-ch2.js"></script>
+<script src="js/data/story-ch3.js"></script>
+<script src="js/minigames/minigame-base.js"></script>
+<script src="js/minigames/memory-match.js"></script>
+<script src="js/minigames/qte-combat.js"></script>
+<script src="js/minigames/investigation.js"></script>
+<script src="js/minigames/riddle.js"></script>
+<script src="js/gallery.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

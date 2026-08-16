@@ -1,0 +1,270 @@
+/* ============================================
+   鸢影重重 — 全局样式（中国古风水墨主题）
+   ============================================ */
+
+/* --- CSS 变量 --- */
+:root {
+  /* 主色调 */
+  --ink-black: #1a1a1a;
+  --ink-dark: #2c2c2c;
+  --ink-gray: #5a5a5a;
+  --gold: #c9a96e;
+  --gold-light: #e0c78a;
+  --gold-dark: #8b6914;
+  --cinnabar: #c04040;
+  --cinnabar-light: #d46565;
+  --cream: #f5f0e8;
+  --cream-dark: #e8dfd0;
+  --paper: #faf6ef;
+  --paper-dark: #efe8da;
+
+  /* 功能色 */
+  --affection-color: #e8738a;
+  --success-color: #6b9e6b;
+  --danger-color: #c04040;
+  --text-primary: #1a1a1a;
+  --text-secondary: #5a5a5a;
+  --text-light: #8a8a8a;
+
+  /* 尺寸 */
+  --dialogue-height: 200px;
+  --menu-width: 280px;
+  --border-radius: 4px;
+  --border-radius-lg: 8px;
+
+  /* 字体 */
+  --font-title: 'STKaiti', 'KaiTi', '楷体', 'SimSun', '宋体', serif;
+  --font-body: 'STSong', 'SimSun', '宋体', 'Noto Serif SC', serif;
+  --font-ui: 'STKaiti', 'KaiTi', '楷体', serif;
+
+  /* 阴影 */
+  --shadow-soft: 0 2px 12px rgba(0,0,0,0.1);
+  --shadow-medium: 0 4px 20px rgba(0,0,0,0.15);
+  --shadow-gold: 0 2px 12px rgba(201,169,110,0.3);
+
+  /* 动画时长 */
+  --transition-fast: 0.2s;
+  --transition-normal: 0.4s;
+  --transition-slow: 0.8s;
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--text-primary);
+  background: var(--ink-black);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* --- Screen Container --- */
+.screen {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity var(--transition-normal) ease;
+}
+
+.screen.active {
+  display: flex !important;
+  opacity: 1 !important;
+}
+
+.screen.fade-out {
+  opacity: 0;
+}
+
+.overlay-screen {
+  z-index: 100;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(4px);
+}
+
+/* --- 标题画面（保底：JS加载前也可见）--- */
+#screen-title.screen {
+  /* .screen.active 会覆盖 display:none */
+}
+#screen-title {
+  background: linear-gradient(135deg, #0d0d0d 0%, #1a1410 30%, #1a1410 70%, #0d0d0d 100%);
+}
+
+.title-bg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(201,169,110,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(201,169,110,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 30%, rgba(192,64,64,0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* 墨韵装饰 — 用伪元素模拟墨迹 */
+.title-bg::before {
+  content: '';
+  position: absolute;
+  top: 10%; left: 5%;
+  width: 90%;
+  height: 80%;
+  border: 1px solid rgba(201,169,110,0.2);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.title-bg::after {
+  content: '';
+  position: absolute;
+  top: 12%; left: 8%;
+  width: 84%;
+  height: 76%;
+  border: 1px solid rgba(201,169,110,0.1);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.title-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  animation: fadeInUp 1.2s ease-out;
+}
+
+.game-title {
+  font-family: var(--font-title);
+  font-size: clamp(42px, 8vw, 72px);
+  color: var(--gold);
+  letter-spacing: 0.3em;
+  margin-bottom: 12px;
+  text-shadow: 0 0 40px rgba(201,169,110,0.3);
+}
+
+.title-char {
+  display: inline-block;
+  animation: charFloat 3s ease-in-out infinite;
+}
+
+.title-char:nth-child(1) { animation-delay: 0s; }
+.title-char:nth-child(2) { animation-delay: 0.3s; }
+.title-char:nth-child(3) { animation-delay: 0.6s; }
+.title-char:nth-child(4) { animation-delay: 0.9s; }
+
+.subtitle {
+  font-family: var(--font-ui);
+  font-size: clamp(14px, 2.5vw, 20px);
+  color: var(--gold-light);
+  letter-spacing: 0.5em;
+  opacity: 0.8;
+  margin-bottom: 30px;
+}
+
+.title-decoration {
+  font-size: 14px;
+  color: var(--gold-dark);
+  letter-spacing: 0.8em;
+  margin: 16px 0;
+  opacity: 0.6;
+}
+
+.title-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  margin: 32px 0;
+}
+
+.title-footer {
+  margin-top: 40px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: var(--ink-gray);
+  letter-spacing: 0.4em;
+  opacity: 0.5;
+}
+
+/* --- 滚动条 --- */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold-dark);
+  border-radius: 2px;
+}
+
+/* --- Toast --- */
+.toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  padding: 10px 24px;
+  background: rgba(44,44,44,0.95);
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  border-radius: var(--border-radius);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-fast);
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+/* --- 响应式 --- */
+@media (max-width: 768px) {
+  :root {
+    --dialogue-height: 180px;
+    --menu-width: 240px;
+  }
+
+  .game-title {
+    font-size: 36px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    letter-spacing: 0.3em;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --dialogue-height: 160px;
+  }
+
+  .game-title {
+    font-size: 28px;
+  }
+}
